@@ -8,9 +8,9 @@ from typing import Literal
 
 from loguru import logger
 
-from agentscope.formatter import DashScopeChatFormatter
+from agentscope.formatter import DashScopeChatFormatter,OllamaChatFormatter
 from agentscope.memory import InMemoryMemory
-from agentscope.model import DashScopeChatModel
+from agentscope.model import DashScopeChatModel,OllamaChatModel
 from agentscope_runtime.sandbox.box.sandbox import Sandbox
 
 from alias.agent.agents import (
@@ -48,6 +48,22 @@ MODEL_FORMATTER_MAPPING = {
         ),
         DashScopeChatFormatter(),
     ],
+    "qwen3-8B": [
+        OllamaChatModel(
+            model_name="qwen3:8b",
+            host=os.environ.get("OLLAMA_HOST"),
+            stream=True,
+        ),
+        OllamaChatFormatter(),
+    ],
+    "qwen3-32B": [
+        OllamaChatModel(
+            model_name="qwen3:32b",
+            host=os.environ.get("OLLAMA_HOST"),
+            stream=True,
+        ),
+        OllamaChatFormatter(),
+    ],
     "qwen-vl-max": [
         DashScopeChatModel(
             api_key=os.environ.get("DASHSCOPE_API_KEY"),
@@ -75,7 +91,8 @@ MODEL_FORMATTER_MAPPING = {
 }
 
 
-MODEL_CONFIG_NAME = os.getenv("MODEL", "qwen3-max")
+#MODEL_CONFIG_NAME = os.getenv("MODEL", "qwen3-max")
+MODEL_CONFIG_NAME = os.getenv("MODEL", "qwen3-8B")
 VL_MODEL_NAME = os.getenv("VISION_MODEL", "qwen-vl-max")
 
 
